@@ -19,5 +19,12 @@ jobs:
         with:
           python-version: "3.13"
         
-      - name: Installing dependencies
-        run: pip install -r requirements.txt 
+      - name: Running the py file
+        run: python tst.py
+      - name: Downloading the file
+        uses: actions/download-artifact@v8
+        with:
+          name: output-file
+          path: copy.txt
+
+        
