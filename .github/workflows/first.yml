@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Getting code
-        uses: actions/checkout@v3
-      - name: Deploy
-        run: echo "Deployed!"
+        uses: actions/checkout@v7
+      - name: Installing Python 3.13
+        uses: actions/setup-python@7
+        with:
+          python-version: "3.13"
+        
+      - name: Installing dependencies
+        run: pip install requirements.txt 
