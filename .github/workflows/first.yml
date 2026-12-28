@@ -63,7 +63,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Running the webserver
-        run: echo "Webserver running on port:  ${{env.PORT}}"
+        run: |
+          echo "Webserver running on port:  ${{env.PORT}}"
         
 
         
