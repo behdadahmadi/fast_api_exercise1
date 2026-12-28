@@ -1,0 +1,25 @@
+name: Matrix Demo
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    
+    strategy:
+      matrix:
+        py_version: ["3.10", "3.8","3.13"]
+        operating_system: [ubuntul-latest, windows-latest]  
+    runs-on: ${{matrix.operating_system}}
+    steps:
+      - name: Getting Code
+        uses: actions/checkout@v7
+      - name: Installing Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{matrix.py_version}}
+
+      - name: Testing and Running
+        run: python tst.py
+
+
