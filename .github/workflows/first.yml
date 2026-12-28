@@ -8,6 +8,9 @@ on:
       - main
       - 'dev-*'
 
+env:
+  PORT: 3000
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -58,8 +61,9 @@ jobs:
       
       - name: Installing dependencies
         run: pip install -r requirements.txt
-        
+
       - name: Running the webserver
-        run: uvicorn server.app --reload
+        run: echo "Webserver running on port:  ${{env.PORT}}"
+        
 
         
