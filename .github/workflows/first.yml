@@ -22,7 +22,10 @@ jobs:
         with:
           python-version: "3.13"
       - name: Download, Install and Cache dependencies
+        id: cache-deps
         uses: ./.github/actions/cached-dependencies
+      - name: Outputing information about cached used or not
+        run: echo "Cache used? ${{steps.cache-deps.outputs.used-cache}}"
       - name: Running the py file
         run: python tst.py
       - name: Downloading the file

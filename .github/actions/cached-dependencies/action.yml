@@ -5,6 +5,10 @@ inputs:
     description: 'dependencies should be cached?'
     required: false
     default: 'true'
+outputs:
+  used-cached:
+    description: 'dependencies are installed fresh?'
+    value: ${{steps.install.outputs.cached}}
 
 runs:
   using: 'composite'
@@ -19,7 +23,10 @@ runs:
         restore-keys: |
           ${{ runner.os }}-pip-  
     - name: Installing dependencies
+      id: install
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching == 'false'
-      run: pip install -r requirements.txt
-   
+      run: | 
+        pip install -r requirements.txt
+        echo "cache='${{inputs.caching}}'" >> $GITHUB_OUTPUT
+
       shell: bash
