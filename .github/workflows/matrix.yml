@@ -2,14 +2,16 @@ name: Matrix Demo
 on:
   push:
     branches:
-      - main
+      - dev/**
 jobs:
   build:
-    
     strategy:
       matrix:
         py_version: ["3.10", "3.8","3.13"]
-        operating_system: [ubuntul-latest, windows-latest]  
+        operating_system: [ubuntul-latest, windows-latest]
+        include:
+          - py_version: "3.14"
+          - operating_system: macosx-latest  
     runs-on: ${{matrix.operating_system}}
     steps:
       - name: Getting Code
