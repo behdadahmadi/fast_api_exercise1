@@ -1,9 +1,16 @@
 name: 'Install & Cache dependencies'
 description: 'Install Python (pip) dependencies and  cache them'
+inputs:
+  caching:
+    description: 'dependencies should be cached?'
+    required: false
+    default: 'true'
+
 runs:
   using: 'composite'
   steps:
     - name: Caching dependencies
+      if: inputs.caching == 'true'
       id: cache
       uses: actions/cache@v6
       with:
@@ -11,10 +18,8 @@ runs:
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
         restore-keys: |
           ${{ runner.os }}-pip-  
-
-      
     - name: Installing dependencies
-      if: steps.cache.outputs.cache-hit != 'true'
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching == 'false'
       run: pip install -r requirements.txt
    
       shell: bash

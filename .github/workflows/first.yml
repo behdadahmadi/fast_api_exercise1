@@ -43,6 +43,8 @@ jobs:
 
       - name: Download, Install and Cache dependencies
         uses: ./.github/actions/cached-dependencies
+        with:
+          caching: 'true'
 
       - name: Running the webserver
         run: |
